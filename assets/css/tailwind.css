@@ -26,7 +26,6 @@
 
 html {
   height: 100%;
-  touch-action: manipulation;
   font-feature-settings: 'case' 1, 'rlig' 1, 'calt' 0;
 }
 
@@ -36,9 +35,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-y: auto;
   line-height: 1.5em;
   scroll-behavior: smooth;
-  overscroll-behavior: none;
+  overscroll-behavior-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 .main-content {
