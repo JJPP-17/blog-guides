@@ -12,12 +12,9 @@
         v-model="query"
         type="search"
         placeholder="Search Articles"
-        aria-label="Search articles"
         autocomplete="off"
         class="w-full h-full py-2 pl-8 pr-2 bg-transparent border border-b-0 rounded-none border-primary placeholder-opacity-60 placeholder-primary focus:outline-none"
         @focus="display"
-        @blur="deferReset"
-        @keydown.esc="reset"
       />
       <div v-show="showOptions" class="absolute w-full border border-t-0 bg-secondary text-primary border-primary">
         <div v-if="articles.length > 0" class="flex flex-col">
@@ -36,6 +33,16 @@
         </span>
       </div>
     </div>
+    <button
+      v-show="query && showOptions"
+      class="absolute inset-0 z-10 w-screen h-screen bg-transparent cursor-default"
+      @click="reset"
+      @focus="reset"
+    >
+      <span class="sr-only">
+        Close search results
+      </span>
+    </button>
   </div>
 </template>
 
@@ -69,12 +76,6 @@ export default {
     display()  {
       if (this.query)
         this.showOptions = true
-    },
-    deferReset() {
-      // Let result link clicks resolve before hiding options.
-      setTimeout(() => {
-        this.showOptions = false
-      }, 150)
     },
     reset() {
       this.showOptions = false
